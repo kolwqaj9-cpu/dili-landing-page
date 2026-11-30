@@ -21,6 +21,8 @@
   body{margin:0;background:#fbfbfa;background:var(--bg);color:var(--ink);
        font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
        -webkit-font-smoothing:antialiased}
+  /* 变体未落地前不画，避免首屏闪一下卡车版 */
+  html[data-v]:not([data-ready]) main{visibility:hidden}
   .wrap{max-width:980px;margin:0 auto;padding:0 22px}
   header{border-bottom:1px solid var(--line);background:#fff}
   .bar{display:flex;align-items:center;justify-content:space-between;height:64px}
@@ -63,6 +65,7 @@
   button{font:inherit;font-weight:600;padding:12px 20px;border-radius:9px;border:1px solid var(--accent);
        background:var(--accent);color:#fff;cursor:pointer}
   button.ghost{background:#fff;color:var(--accent)}
+  button.mini{padding:6px 10px;font-size:13px;font-weight:500}
   button:disabled{opacity:.55;cursor:default}
   .hint{font-size:13px;color:var(--muted);margin-top:10px}
   .err{color:var(--red);font-size:13.5px;margin-top:10px;display:none}
@@ -76,90 +79,119 @@
          border-radius:6px;padding:3px 8px;margin-left:8px;vertical-align:2px}
   .kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#f1f3f5;border:1px solid var(--line);
        border-radius:6px;padding:2px 7px;font-size:13px}
+  /* 零输入条 + 明文邮箱 */
+  .ztbar{display:none;margin:0 0 18px;padding:16px 18px;border:1px solid #cddcec;background:#f4f8fc;
+         border-radius:12px;align-items:center;gap:14px;flex-wrap:wrap}
+  .ztbar.on{display:flex}
+  .ztbar .txt{font-size:14.5px;color:var(--ink2);flex:1 1 320px;min-width:240px}
+  .mail{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;color:var(--accent);
+        background:#f1f5f9;border:1px solid var(--line);border-radius:6px;padding:2px 7px;
+        -webkit-user-select:all;user-select:all}
 </style>
+<script>
+/* 变体解析：只认前缀，认不出就退回卡车版（第 1 批已印的 ?c=DIR… 必须原样走默认） */
+(function(){
+  var code = (new URLSearchParams(location.search).get("c") || "").toUpperCase();
+  var key = code.indexOf("B2")===0 ? "B2"
+          : code.indexOf("OR3")===0 ? "OR3"
+          : code.indexOf("CHI4")===0 ? "CHI4" : "DIR";
+  document.documentElement.setAttribute("data-v", key);
+  window.__VKEY = key; window.__CODE = code;
+})();
+</script>
 </head>
 <body>
+<noscript><style>html[data-v]:not([data-ready]) main{visibility:visible}</style></noscript>
 <header>
   <div class="wrap bar">
-    <div class="brand">Strata Data LLC<span>Federal Record Snapshot</span></div>
-    <div class="pill">No login · No email required</div>
+    <div class="brand">Strata Data LLC<span id="brandsub">Federal Record Snapshot</span></div>
+    <div class="pill" id="pill">No login · No email required</div>
   </div>
 </header>
 
 <main class="wrap">
-  <h1>What federal records already say about a carrier or a contractor.</h1>
-  <p class="lede">
+  <h1 id="h1">What federal records already say about a carrier or a contractor.</h1>
+  <p class="lede" id="lede">
     Paste up to three USDOT numbers or UEIs. We pull the public inspection, out-of-service and
     contract records behind them and return a one-page red / amber / green snapshot — the same
     page we hand to underwriters and post-close risk teams.
   </p>
 
+  <!-- 零输入一键索取：只在带 ?c= 时出现 -->
+  <div class="ztbar" id="ztbar">
+    <div class="txt" id="zttext">No form, no fields. We already know which sheet your letter came from.</div>
+    <button type="button" id="ztbtn">Email me the sheet</button>
+    <span class="sub" id="ztstamp"></span>
+  </div>
+
   <div class="grid" style="margin-bottom:8px">
     <div class="card">
       <div class="num">1</div>
-      <h3>Roadside inspections</h3>
-      <p>Vehicle and driver out-of-service rates over the last 24 months, against a live sample baseline — not a vibe.</p>
+      <h3 id="c1h">Roadside inspections</h3>
+      <p id="c1p">Vehicle and driver out-of-service rates over the last 24 months, against a live sample baseline — not a vibe.</p>
     </div>
     <div class="card">
       <div class="num">2</div>
-      <h3>Out-of-service orders</h3>
-      <p>Orders that were never rescinded, separated from orders that were — the field that most screens get wrong.</p>
+      <h3 id="c2h">Out-of-service orders</h3>
+      <p id="c2p">Orders that were never rescinded, separated from orders that were — the field that most screens get wrong.</p>
     </div>
     <div class="card">
       <div class="num">3</div>
-      <h3>Contract runway</h3>
-      <p>Federal award amounts, renewal dates, and how much of the book expires inside 18 months.</p>
+      <h3 id="c3h">Contract runway</h3>
+      <p id="c3p">Federal award amounts, renewal dates, and how much of the book expires inside 18 months.</p>
     </div>
   </div>
 
   <!-- ===================== 样例（真实记录，名称已打码） ===================== -->
-  <section>
-    <h2>What a snapshot looks like <span class="badge">real record, name masked</span></h2>
-    <p class="sub" style="margin:0 0 14px">Carrier C · 10 power units in IL · inspected 25 times in the last 24 months.</p>
+  <section id="demos">
+    <h2 id="demoh">What a snapshot looks like <span class="badge">real record, name masked</span></h2>
+    <p class="sub" id="demosub" style="margin:0 0 14px">Carrier C · 10 power units in IL · inspected 25 times in the last 24 months.</p>
 
-    <div class="res">
-      <div class="res-head">
-        <span class="dot c-red"></span>
-        <span class="lamp" style="color:var(--red)">Red — 3 findings</span>
-        <span class="sub" style="margin-left:auto">DOT #••••807</span>
+    <div id="demowrap">
+      <div class="res">
+        <div class="res-head">
+          <span class="dot c-red"></span>
+          <span class="lamp" style="color:var(--red)">Red — 3 findings</span>
+          <span class="sub" style="margin-left:auto">DOT #••••807</span>
+        </div>
+        <div class="res-body">
+          <div class="row"><span>Un-rescinded out-of-service order</span><b>1 · 2026-01-02</b></div>
+          <div class="row"><span>Reason on record</span><b>Denial of Access</b></div>
+          <div class="row"><span>Vehicle OOS rate vs baseline</span><b>40.0% vs 15.4%</b></div>
+          <div class="row"><span>Driver OOS rate vs baseline</span><b>80.0% vs 8.0%</b></div>
+          <div class="row"><span>Inspections, last 24 months</span><b>25</b></div>
+        </div>
       </div>
-      <div class="res-body">
-        <div class="row"><span>Un-rescinded out-of-service order</span><b>1 · 2026-01-02</b></div>
-        <div class="row"><span>Reason on record</span><b>Denial of Access</b></div>
-        <div class="row"><span>Vehicle OOS rate vs baseline</span><b>40.0% vs 15.4%</b></div>
-        <div class="row"><span>Driver OOS rate vs baseline</span><b>80.0% vs 8.0%</b></div>
-        <div class="row"><span>Inspections, last 24 months</span><b>25</b></div>
+
+      <div class="res" style="margin-top:16px">
+        <div class="res-head">
+          <span class="dot c-green"></span>
+          <span class="lamp" style="color:var(--green)">Green — routine check</span>
+          <span class="sub" style="margin-left:auto">DOT #•••876</span>
+        </div>
+        <div class="res-body">
+          <div class="row"><span>Inspections, last 24 months</span><b>793</b></div>
+          <div class="row"><span>Vehicle OOS rate vs baseline</span><b>11.5% vs 15.4%</b></div>
+          <div class="row"><span>Un-rescinded out-of-service orders</span><b>0</b></div>
+          <div class="row"><span>Registration last refreshed</span><b>17 months ago</b></div>
+        </div>
       </div>
     </div>
 
-    <div class="res" style="margin-top:16px">
-      <div class="res-head">
-        <span class="dot c-green"></span>
-        <span class="lamp" style="color:var(--green)">Green — routine check</span>
-        <span class="sub" style="margin-left:auto">DOT #•••876</span>
-      </div>
-      <div class="res-body">
-        <div class="row"><span>Inspections, last 24 months</span><b>793</b></div>
-        <div class="row"><span>Vehicle OOS rate vs baseline</span><b>11.5% vs 15.4%</b></div>
-        <div class="row"><span>Un-rescinded out-of-service orders</span><b>0</b></div>
-        <div class="row"><span>Registration last refreshed</span><b>17 months ago</b></div>
-      </div>
-    </div>
-
-    <p class="hint">A green card is not a clean bill of health. It means the public record shows nothing to escalate — which is
+    <p class="hint" id="demohint">A green card is not a clean bill of health. It means the public record shows nothing to escalate — which is
       still useful when you need a documented routine check instead of a blank space in the file.</p>
   </section>
 
   <!-- ===================== 免登录试算 ===================== -->
   <section id="try">
-    <h2>Run three, free</h2>
-    <p class="sub" style="margin:0 0 14px">No account, no card. Three keys per pass. Nothing is stored beyond the request itself.</p>
+    <h2 id="tryh">Run three, free</h2>
+    <p class="sub" id="trysub" style="margin:0 0 14px">No account, no card. Three keys per pass. Nothing is stored beyond the request itself.</p>
 
     <form class="testbox" id="tf" autocomplete="off">
       <div class="inputs">
-        <div><label for="k1">USDOT # or UEI</label><input id="k1" name="k1" placeholder="e.g. 86876"></div>
-        <div><label for="k2">Second key <span style="color:#9aa3ad">(optional)</span></label><input id="k2" name="k2" placeholder="e.g. WZWRLY4G3PL8"></div>
-        <div><label for="k3">Third key <span style="color:#9aa3ad">(optional)</span></label><input id="k3" name="k3" placeholder=""></div>
+        <div><label for="k1" id="k1l">USDOT # or UEI</label><input id="k1" name="k1" placeholder="e.g. 86876"></div>
+        <div><label for="k2" id="k2l">Second key <span style="color:#9aa3ad">(optional)</span></label><input id="k2" name="k2" placeholder="e.g. WZWRLY4G3PL8"></div>
+        <div><label for="k3" id="k3l">Third key <span style="color:#9aa3ad">(optional)</span></label><input id="k3" name="k3" placeholder=""></div>
       </div>
 
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
@@ -169,7 +201,7 @@
       </div>
       <div class="err" id="err"></div>
       <div id="out" style="margin-top:18px"></div>
-      <p class="hint">
+      <p class="hint" id="tryhint">
         Keys are validated on this page. Deep pulls run on our side and land in your inbox as a PDF —
         usually inside one business day. No newsletters, no sequence, one reply.
       </p>
@@ -178,8 +210,8 @@
 
   <!-- ===================== 回执入口 ===================== -->
   <section id="request">
-    <h2>Want the full page on your own book?</h2>
-    <p class="sub" style="margin:0 0 14px">
+    <h2 id="reqh">Want the full page on your own book?</h2>
+    <p class="sub" id="reqsub" style="margin:0 0 14px">
       Tell us where to send it. If you are already holding a portfolio list, send three names and we will run
       those instead of a demo.
     </p>
@@ -209,6 +241,8 @@
       </div>
       <div class="err" id="rerr"></div>
       <div id="rout" style="margin-top:14px"></div>
+      <p class="hint">Prefer plain email? <span class="mail" id="mail2">tony@dilisights.com</span>
+        <button type="button" class="ghost mini" id="copy">Copy</button></p>
     </form>
 
     <div class="addr" style="margin-top:18px">
@@ -224,15 +258,209 @@
   </section>
 
   <footer>
-    <strong>What this is.</strong> A reading of public federal records: FMCSA inspection and out-of-service data via
-    data.transportation.gov, and federal award data via USAspending. Sources and timestamps are printed on every page.
+    <strong>What this is.</strong> <span id="src">A reading of public federal records: FMCSA inspection and out-of-service data via
+    data.transportation.gov, and federal award data via USAspending. Sources and timestamps are printed on every page.</span>
     <br><br>
     <strong>What this is not.</strong> Not legal advice, not a credit opinion, not a statement that any company is
     unsafe or in breach. A green result means the public record shows nothing to escalate — not that nothing exists.
     <br><br>
-    <span class="sub">Strata Data LLC · Albuquerque, NM · <span id="srcnote"></span></span>
+    <span class="sub">Strata Data LLC · Albuquerque, NM · <span class="mail">tony@dilisights.com</span> · <span id="srcnote"></span></span>
   </footer>
 </main>
+
+<script>
+/* ============ 变体文案（只换字，不动结构；默认版一字不改） ============ */
+(function(){
+  "use strict";
+  var V = {
+    B2: {
+      title: "NYC elevator & boiler violations — one page per building",
+      brand: "NYC Building Compliance Sheet",
+      pill: "BIN in · open violations out",
+      h1: "Which of your buildings still carry an open elevator or boiler violation.",
+      lede: "Paste up to three BINs. We return the violations that are still Active on each building — device type, violation class, issue date and how long the filing window has been open. Dismissed and cured rows are stripped before it reaches you.",
+      c1h: "Only what is still open",
+      c1p: "12,304 buildings in the 12-month file carry an Active elevator or boiler violation. The 15.1% that are dismissed, cured or successfully disputed are filtered out, so nobody forwards you a dead citation.",
+      c2h: "Device-level, not building-level",
+      c2p: "Elevator, boiler, gas piping, LL97 — each row keeps its device number and cycle end date, so the crew knows which machine and which filing window before they roll a truck.",
+      c3h: "Sorted by what closes first",
+      c3p: "Ordered by cycle end date, not by the date it was filed. The buildings whose window shuts this quarter sit at the top of the page.",
+      k1l: "BIN (7 digits)", k1ph: "e.g. 1012345",
+      k2l: "Second BIN <span style=\"color:#9aa3ad\">(optional)</span>", k2ph: "e.g. 1008765",
+      k3l: "Third BIN <span style=\"color:#9aa3ad\">(optional)</span>", k3ph: "",
+      tryh: "Run three BINs, free",
+      trysub: "No account, no card. Three BINs per pass. Nothing is stored beyond the request itself.",
+      tryhint: "BINs are checked against the public filing on this page. The full building page — every open device violation, the cycle dates and the source lines — comes back as a PDF, usually inside one business day.",
+      reqh: "Want the whole portfolio, not three?",
+      reqsub: "Send us the buildings you manage or insure and we will run those instead of a demo. Building lists in any format are fine.",
+      demoh: "What a building page looks like <span class=\"badge\">illustrative shape</span>",
+      demosub: "BIN #••••345 · Manhattan · 2 open device violations · file as of 2026-11-30.",
+      demo: [
+        {lamp:"red", color:"var(--red)", head:"Red — 2 open violations", id:"BIN #••••345", rows:[
+          ["Elevator — open violation","1 · cycle ends 2026-09-30"],
+          ["Boiler — open violation","1 · cycle ends 2026-12-31"],
+          ["Days past cycle end (oldest)","61"],
+          ["Dismissed rows excluded","3"],
+          ["Last filing on record","2025-11-14"]]},
+        {lamp:"green", color:"var(--green)", head:"Green — nothing open", id:"BIN #•••765", rows:[
+          ["Open device violations","0"],
+          ["Rows dismissed or cured","4"],
+          ["Devices on record","3 elevators · 1 boiler"],
+          ["Last filing on record","2026-10-02"]]}
+      ],
+      demohint: "A green page is not a clean bill of health. It means the public filing shows no open device violation — which is still worth having in the file when a lender or an underwriter asks.",
+      src: "A reading of public NYC records: DOB safety violations via data.cityofnewyork.us (dataset 855j-jady), 12-month window, Active rows only. Counts and the as-of date are printed on every page.",
+      zt: "No BIN needed. Your letter already carried a reference — we will send the sheet for that building group.",
+      ztsubject: "NYC building sheet — Ref "
+    },
+    OR3: {
+      title: "Orange County FL code liens — by parcel, before the next closing",
+      brand: "Orlando Code Lien Sheet",
+      pill: "Case or parcel in · lien status out",
+      h1: "Which Orlando parcels are still carrying an open code enforcement lien.",
+      lede: "Paste up to three case numbers or parcel IDs. We return the case stage — lien recorded, open, foreclosed or closed — with the date it moved and the address on the case, so a title question gets answered before the closing table.",
+      c1h: "Lien vs. closed, separated",
+      c1p: "4,727 records in the file carry a recorded lien; 255,654 are closed. Case status is normalised before it is counted, so a lowercase duplicate cannot quietly flip a total.",
+      c2h: "The stage, not just the flag",
+      c2p: "Open, lien, enforcement, citation board, foreclosure — each case keeps the stage it is actually in, plus the date it entered it.",
+      c3h: "Sorted by what blocks a closing",
+      c3p: "Recorded liens and foreclosure filings come first. Everything that is already closed stays out of the way.",
+      k1l: "Case number or parcel ID", k1ph: "e.g. 22-0000123",
+      k2l: "Second case <span style=\"color:#9aa3ad\">(optional)</span>", k2ph: "",
+      k3l: "Third case <span style=\"color:#9aa3ad\">(optional)</span>", k3ph: "",
+      tryh: "Run three cases, free",
+      trysub: "No account, no card. Three cases per pass. Nothing is stored beyond the request itself.",
+      tryhint: "Cases are checked against the public record on this page. The full case page — stage, dates, address and source lines — comes back as a PDF, usually inside one business day.",
+      reqh: "Want the whole docket, not three?",
+      reqsub: "Send the parcels or the case list you are working and we will run those instead of a demo. A spreadsheet of addresses is fine.",
+      demoh: "What a case page looks like <span class=\"badge\">illustrative shape</span>",
+      demosub: "Case #••••123 · Orlando · lien recorded · file as of 2026-11-30.",
+      demo: [
+        {lamp:"red", color:"var(--red)", head:"Red — lien recorded", id:"Case #••••123", rows:[
+          ["Stage","Lien"],
+          ["Date entered stage","2024-03-11"],
+          ["Address on case","•••• Orange Blossom Trl"],
+          ["Repeat case at same address","2"],
+          ["Closed cases at same address","1"]]},
+        {lamp:"green", color:"var(--green)", head:"Green — closed", id:"Case #•••456", rows:[
+          ["Stage","Closed"],
+          ["Date entered stage","2023-08-02"],
+          ["Lien amount on record","none"],
+          ["Repeat case at same address","0"]]}
+      ],
+      demohint: "A closed case is not the same as a cleared property. It means this case is closed — the parcel can still carry another one, which is why we show repeats at the same address.",
+      src: "A reading of public Orange County / City of Orlando code enforcement records, case status normalised (upper-cased) before counting. Counts and the as-of date are printed on every page.",
+      zt: "No case number needed. Your letter already carried a reference — we will send the sheet for that parcel group.",
+      ztsubject: "Orlando lien sheet — Ref "
+    },
+    CHI4: {
+      title: "Chicago addresses with repeat violations on record",
+      brand: "Chicago Address Sheet",
+      pill: "Address in \u00b7 record out",
+      h1: "How many times one Chicago address shows up in the violation record.",
+      lede: "Paste up to three Chicago street addresses. We return how many violation records are filed against that address, how many licensed businesses stand at the same door, and the first and last date on file \u2014 the three columns you check before you bid, buy or renew.",
+      c1h: "Counted per address, not per case",
+      c1p: "49,022 violation records resolve to 12,427 distinct Chicago addresses. 5,709 of those addresses carry three or more records, 857 carry eleven or more, and the busiest single address carries 127.",
+      c2h: "Licences standing at the same door",
+      c2p: "One address, several licensed businesses, one shared violation history \u2014 a different risk from a single tenant with one bad inspection. The licence count is an exact street-address match on the licence file, not a tenant list, and it sits next to the record count.",
+      c3h: "Both ends of the date range",
+      c3p: "Every address carries its first and its last date on file, so a parcel that looks quiet this year cannot hide a 2019 tail.",
+      k1l: "Chicago street address", k1ph: "e.g. 1160 N Milwaukee Ave",
+      k2l: "Second address <span style=\"color:#9aa3ad\">(optional)</span>", k2ph: "",
+      k3l: "Third address <span style=\"color:#9aa3ad\">(optional)</span>", k3ph: "",
+      tryh: "Run three addresses, free",
+      trysub: "No account, no card. Three addresses per pass. Nothing is stored beyond the request itself.",
+      tryhint: "Addresses are matched against the public violation and licence record described on this page. The full address card \u2014 every record, its date, its type, and the licences at that door \u2014 comes back as a PDF, usually inside one business day.",
+      reqh: "Want your whole portfolio, not three doors?",
+      reqsub: "Send the ZIP codes or the ward you work and we will run those instead of a demo. A list of addresses works too.",
+      demoh: "What an address card looks like <span class=\"badge\">illustrative shape</span>",
+      demosub: "Address \u2022\u2022\u2022\u2022 \u00b7 Chicago \u00b7 6 records on file \u00b7 2 licences at the door \u00b7 file as of 2026-11-30.",
+      demo: [
+        {lamp:"red", color:"var(--red)", head:"Red \u2014 6 records", id:"Address \u2022\u2022\u2022\u2022", rows:[
+          ["Violation records at this address","6"],
+          ["First date on file","2019-04-17"],
+          ["Last date on file","2026-08-03"],
+          ["Licences at the same address","2"],
+          ["Most recent record type","\u2022\u2022\u2022\u2022"]]},
+        {lamp:"green", color:"var(--green)", head:"Green \u2014 no record", id:"Address \u2022\u2022\u2022\u2022", rows:[
+          ["Violation records at this address","0"],
+          ["Licences at the same address","1"],
+          ["First date on file","\u2014"]]}
+      ],
+      demohint: "No record is not a clean bill. It means this address is not in the violation file we read \u2014 a licence at that door can still be expired, revoked or held by someone else, which is a different column.",
+      src: "A reading of City of Chicago open data (data.cityofchicago.org): 22u3-xenr building violations, fypr-ksnz environmental complaints, r5kz-chrr business licences, pulled 2026-11-30. Street addresses normalised before counting. Counts and the as-of date are printed on every page.",
+      zt: "No address needed. Your letter already carried a reference \u2014 we will send the sheet for that address.",
+      ztsubject: "Chicago address sheet \u2014 Ref "
+    }
+  };
+
+  var key = window.__VKEY || "DIR";
+  var cfg = V[key];
+  if(!cfg){ document.documentElement.setAttribute("data-ready","1"); return; }
+  window.__ZT_SUBJECT = cfg.ztsubject;
+
+  function $(id){ return document.getElementById(id); }
+  function set(id, txt){ var e=$(id); if(e && txt!=null) e.textContent = txt; }
+  function setHTML(id, html){ var e=$(id); if(e && html!=null) e.innerHTML = html; }
+
+  document.title = cfg.title;
+  set("brandsub", cfg.brand);
+  set("pill", cfg.pill);
+  set("h1", cfg.h1);
+  set("lede", cfg.lede);
+  set("c1h", cfg.c1h); set("c1p", cfg.c1p);
+  set("c2h", cfg.c2h); set("c2p", cfg.c2p);
+  set("c3h", cfg.c3h); set("c3p", cfg.c3p);
+  setHTML("k1l", cfg.k1l);
+  setHTML("k2l", cfg.k2l);
+  setHTML("k3l", cfg.k3l);
+  $("k1").placeholder = cfg.k1ph || "";
+  $("k2").placeholder = cfg.k2ph || "";
+  $("k3").placeholder = cfg.k3ph || "";
+  set("tryh", cfg.tryh); set("trysub", cfg.trysub); set("tryhint", cfg.tryhint);
+  set("reqh", cfg.reqh); set("reqsub", cfg.reqsub);
+  setHTML("demoh", cfg.demoh); set("demosub", cfg.demosub);
+  set("demohint", cfg.demohint);
+  set("src", cfg.src);
+
+  /* 样例卡：按配置重画，沿用原有 class */
+  (function(){
+    var wrap = $("demowrap");
+    if(!wrap || !cfg.demo) return;
+    wrap.innerHTML = "";
+    cfg.demo.forEach(function(d, i){
+      var box = document.createElement("div");
+      box.className = "res"; if(i) box.style.marginTop = "16px";
+      var head = document.createElement("div"); head.className = "res-head";
+      var dot = document.createElement("span"); dot.className = "dot " + (d.lamp==="red"?"c-red":d.lamp==="amber"?"c-amber":"c-green");
+      var lab = document.createElement("span"); lab.className = "lamp"; lab.textContent = d.head;
+      lab.style.color = d.color;
+      var id = document.createElement("span"); id.className = "sub"; id.textContent = d.id; id.style.marginLeft = "auto";
+      head.appendChild(dot); head.appendChild(lab); head.appendChild(id);
+      var body = document.createElement("div"); body.className = "res-body";
+      (d.rows||[]).forEach(function(r){
+        var row = document.createElement("div"); row.className = "row";
+        var k = document.createElement("span"); k.textContent = r[0];
+        var v = document.createElement("b"); v.textContent = r[1];
+        row.appendChild(k); row.appendChild(v); body.appendChild(row);
+      });
+      box.appendChild(head); box.appendChild(body); wrap.appendChild(box);
+    });
+  })();
+
+  /* 零输入条：带 ?c= 才出现 */
+  if(window.__CODE){
+    var bar = $("ztbar");
+    set("zttext", cfg.zt + "  Ref " + window.__CODE);
+    $("ztbtn").textContent = key==="B2" ? "Email me the building sheet"
+                          : key==="OR3" ? "Email me the lien sheet"
+                          : "Email me the facility sheet";
+    bar.classList.add("on");
+  }
+
+  document.documentElement.setAttribute("data-ready","1");
+})();
+</script>
 
 <script>
 (function(){
@@ -265,6 +493,31 @@
 
   var $ = function(id){ return document.getElementById(id); };
   var out = $("out"), err = $("err");
+  var VKEY = window.__VKEY || "DIR";
+
+  /* 各变体的键校验 + 示例键；默认仍是 USDOT / UEI */
+  function classify(v){
+    v = (v||"").trim().toUpperCase();
+    if(!v) return null;
+    if(VKEY === "B2"){
+      var d = v.replace(/[^0-9]/g,"");
+      if(/^[0-9]{6,7}$/.test(d)) return {type:"BIN", key:d};
+      return {type:"INVALID", key:v};
+    }
+    if(VKEY === "OR3"){
+      if(/^[0-9A-Z\-]{4,20}$/.test(v)) return {type:"CASE", key:v};
+      return {type:"INVALID", key:v};
+    }
+    if(VKEY === "CHI4"){
+      if(v.replace(/[^A-Z0-9]/g,"").length >= 4) return {type:"ADDR", key:v};
+      return {type:"INVALID", key:v};
+    }
+    if(/^[0-9]{1,8}$/.test(v)) return {type:"USDOT", key:v.replace(/^0+/,"")||"0"};
+    if(/^[0-9A-Z]{12}$/.test(v)) return {type:"UEI", key:v};
+    return {type:"INVALID", key:v};
+  }
+
+  var LABEL = {BIN:"BIN #", CASE:"Case ", ADDR:"Address ", USDOT:"DOT #", UEI:"UEI "};
 
   function h(tag, cls, txt){ var e=document.createElement(tag); if(cls) e.className=cls;
     if(txt!=null) e.textContent=txt; return e; }
@@ -279,7 +532,7 @@
     var lab = h("span","lamp", d.title);
     lab.style.color = lampColor(d.lamp);
     head.appendChild(dot); head.appendChild(lab);
-    var tail = h("span","sub","DOT #" + ("•".repeat(Math.max(0, k.length-3))) + k.slice(-3));
+    var tail = h("span","sub", (LABEL[d.kind]||"DOT #") + ("•".repeat(Math.max(0, k.length-3))) + k.slice(-3));
     tail.style.marginLeft = "auto"; head.appendChild(tail);
     box.appendChild(head);
     var body = h("div","res-body");
@@ -294,14 +547,6 @@
     out.appendChild(box);
   }
 
-  function classify(v){
-    v = (v||"").trim().toUpperCase();
-    if(!v) return null;
-    if(/^[0-9]{1,8}$/.test(v)) return {type:"USDOT", key:v.replace(/^0+/,"")||"0"};
-    if(/^[0-9A-Z]{12}$/.test(v)) return {type:"UEI", key:v};
-    return {type:"INVALID", key:v};
-  }
-
   function submitRequest(payload){
     var p = fetch(CFG.intakeApi, {
       method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload)
@@ -312,8 +557,37 @@
     return p;
   }
 
+  function mailtoFor(subject, payload){
+    return "mailto:" + CFG.contactEmail +
+      "?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(JSON.stringify(payload, null, 1));
+  }
+
   $("tf").addEventListener("submit", function(ev){
     ev.preventDefault();
+    if(VKEY !== "DIR"){
+      /* 变体页不做本地查表：统一走回执 + 明文邮箱，避免假结果 */
+      out.innerHTML = ""; err.style.display="none";
+      var raw = [$("k1").value, $("k2").value, $("k3").value];
+      var keys = [], bad = [];
+      raw.forEach(function(v){ var c = classify(v); if(!c) return;
+        if(c.type==="INVALID") bad.push(v); else keys.push(c); });
+      if(!keys.length && !bad.length){ err.textContent="Enter at least one key."; err.style.display="block"; return; }
+      if(bad.length){ err.textContent="Not a valid key: " + bad.join(", "); err.style.display="block"; return; }
+      var payload = {kind:"snapshot", vertical:VKEY, code:(window.__CODE||"DIRECT"), keys:keys,
+                     at:new Date().toISOString(), page:location.pathname, ref:"R"+(Date.now()%100000)};
+      submitRequest(payload).then(function(r){
+        out.appendChild(h("p","hint","Request " + (r.receipt||payload.ref) + " received — " + new Date().toLocaleTimeString()));
+      }).catch(function(){
+        out.appendChild(h("p","hint","Nothing left this page. Send it to us instead — the key list is already in the message:"));
+        var a = document.createElement("a");
+        a.href = mailtoFor("Record sheet request — Ref " + (window.__CODE||"DIRECT") + " — " + keys.length + " key(s)", payload);
+        a.textContent = "Email " + CFG.contactEmail;
+        a.style.fontSize = "14.5px"; out.appendChild(a);
+      });
+      return;
+    }
+
     out.innerHTML = ""; err.style.display="none";
     var vals = [$("k1").value, $("k2").value, $("k3").value];
     var keys = [], bad = [];
@@ -340,14 +614,16 @@
       var s = h("p","hint","Request " + (r.receipt||payload.ref) + " received — " + new Date().toLocaleTimeString());
       out.appendChild(s);
     }).catch(function(){
-      var s = h("p","hint","Saved locally. Send it to us and we will run it: " +
-        (CFG.contactEmail || "the postal address below") + ".");
+      var s = h("p","hint","Saved locally. Send it to us and we will run it: " + CFG.contactEmail + ".");
       out.appendChild(s);
     });
   });
 
   $("sample").addEventListener("click", function(){
-    $("k1").value = "3858087"; $("k2").value = "86876"; $("k3").value = "";
+    if(VKEY === "B2"){ $("k1").value = "1012345"; $("k2").value = ""; $("k3").value = ""; }
+    else if(VKEY === "OR3"){ $("k1").value = "22-0000123"; $("k2").value = ""; $("k3").value = ""; }
+    else if(VKEY === "CHI4"){ $("k1").value = "1160 N Milwaukee Ave"; $("k2").value = ""; $("k3").value = ""; }
+    else { $("k1").value = "3858087"; $("k2").value = "86876"; $("k3").value = ""; }
     $("tf").dispatchEvent(new Event("submit", {cancelable:true}));
   });
 
@@ -356,7 +632,7 @@
     var rerr = $("rerr"), rout = $("rout");
     rerr.style.display="none"; rout.innerHTML="";
     var payload = {
-      kind:"lead", code:(new URLSearchParams(location.search).get("c")||"DIRECT").toUpperCase(),
+      kind:"lead", vertical:VKEY, code:(window.__CODE||"DIRECT"),
       name:$("rn").value.trim(), email:$("re").value.trim(), firm:$("rc").value.trim(),
       role:$("rr").value, message:$("rm").value.trim(), at:new Date().toISOString()
     };
@@ -365,15 +641,47 @@
       $("rf").reset();
       rout.appendChild(h("p","hint","In. Receipt " + (r.receipt||"—") + ". One reply, from a human, no sequence."));
     }).catch(function(){
-      var mail = "mailto:" + (CFG.contactEmail||"") + "?subject=" + encodeURIComponent("Federal Record Snapshot request") +
-        "&body=" + encodeURIComponent(JSON.stringify(payload,null,1));
       var a = document.createElement("a");
-      a.href = mail; a.textContent = "Open this in your mail client instead";
+      a.href = mailtoFor("Record sheet request — Ref " + (window.__CODE||"DIRECT"), payload);
+      a.textContent = "Open this in your mail client instead";
       a.style.fontSize="14.5px";
-      rout.appendChild(h("p","hint","No intake endpoint on this copy — nothing was sent."));
+      rout.appendChild(h("p","hint","No intake endpoint on this copy — nothing was sent. Or write to " + CFG.contactEmail + "."));
       rout.appendChild(a);
     });
   });
+
+  /* 零输入一键索取：先试着提交，失败就落到 mailto（已预填 Ref） */
+  var zt = $("ztbtn");
+  if(zt){
+    zt.addEventListener("click", function(){
+      var payload = {kind:"zerotouch", vertical:VKEY, code:(window.__CODE||"DIRECT"),
+                     at:new Date().toISOString(), page:location.pathname};
+      var st = $("ztstamp");
+      zt.disabled = true; st.textContent = "sending…";
+      submitRequest(payload).then(function(r){
+        st.textContent = "queued · " + (r.receipt || "ok");
+      }).catch(function(){
+        st.textContent = "opening your mail app…";
+        location.href = mailtoFor((window.__ZT_SUBJECT || "Record sheet — Ref ") + (window.__CODE||"DIRECT"), payload);
+      }).then(function(){ zt.disabled = false; });
+    });
+  }
+
+  /* 明文邮箱一键复制 */
+  var copyBtn = $("copy");
+  if(copyBtn){
+    copyBtn.addEventListener("click", function(){
+      var t = CFG.contactEmail;
+      var done = function(){ copyBtn.textContent = "Copied"; setTimeout(function(){ copyBtn.textContent = "Copy"; }, 1600); };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(t).then(done).catch(function(){ copyBtn.textContent = t; });
+      } else {
+        var ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta);
+        ta.select(); try{ document.execCommand("copy"); done(); }catch(e){ copyBtn.textContent = t; }
+        document.body.removeChild(ta);
+      }
+    });
+  }
 
   // 来源码：印在信上的 ?c=XXXX，用来分辨哪封信带来的访问
   var code = (new URLSearchParams(location.search).get("c")||"").toUpperCase();
