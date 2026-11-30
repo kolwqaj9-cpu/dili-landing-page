@@ -122,6 +122,7 @@
     <div class="txt" id="zttext">No form, no fields. We already know which sheet your letter came from.</div>
     <button type="button" id="ztbtn">Email me the sheet</button>
     <span class="sub" id="ztstamp"></span>
+    <div class="hint" id="ztfallback" style="display:none;margin-top:10px"></div>
   </div>
 
   <div class="grid" style="margin-bottom:8px">
@@ -242,7 +243,7 @@
       <div class="err" id="rerr"></div>
       <div id="rout" style="margin-top:14px"></div>
       <p class="hint">Prefer plain email? <span class="mail" id="mail2">tony@dilisights.com</span>
-        <button type="button" class="ghost mini" id="copy">Copy</button></p>
+        <button type="button" class="ghost mini" id="copy">Copy</button><span id="copyref"></span></p>
     </form>
 
     <div class="addr" style="margin-top:18px">
@@ -602,8 +603,8 @@
 
     var pending = keys.filter(function(k){ return !DEMO[k.key]; });
     if(pending.length){
-      var note = h("p","hint","Queued on our side: " + pending.map(function(k){ return k.type+" "+k.key; }).join(" · ") +
-        ". You will get the page by email — nothing else.");
+      var note = h("p","hint","Not in our local demo yet: " + pending.map(function(k){ return k.type+" "+k.key; }).join(" · ") +
+        ". Sending it to us now — the page comes back by email, nothing else.");
       out.appendChild(note);
     }
 
@@ -614,8 +615,14 @@
       var s = h("p","hint","Request " + (r.receipt||payload.ref) + " received — " + new Date().toLocaleTimeString());
       out.appendChild(s);
     }).catch(function(){
-      var s = h("p","hint","Saved locally. Send it to us and we will run it: " + CFG.contactEmail + ".");
-      out.appendChild(s);
+      var dref = code || "DIRECT";
+      out.appendChild(h("p","hint","Saved locally. Nothing was sent. Write to " + CFG.contactEmail +
+        " and keep \"Ref " + dref + "\" in the subject — the run is already in the message."));
+      var a3 = document.createElement("a");
+      a3.href = mailtoFor("Record sheet request — Ref " + dref, payload);
+      a3.textContent = "Open this in your mail client (Ref " + dref + " pre-filled)";
+      a3.style.fontSize = "14.5px";
+      out.appendChild(a3);
     });
   });
 
@@ -641,11 +648,13 @@
       $("rf").reset();
       rout.appendChild(h("p","hint","In. Receipt " + (r.receipt||"—") + ". One reply, from a human, no sequence."));
     }).catch(function(){
+      var lref = window.__CODE || "DIRECT";
       var a = document.createElement("a");
-      a.href = mailtoFor("Record sheet request — Ref " + (window.__CODE||"DIRECT"), payload);
-      a.textContent = "Open this in your mail client instead";
+      a.href = mailtoFor("Record sheet request — Ref " + lref, payload);
+      a.textContent = "Open this in your mail client (Ref " + lref + " pre-filled)";
       a.style.fontSize="14.5px";
-      rout.appendChild(h("p","hint","No intake endpoint on this copy — nothing was sent. Or write to " + CFG.contactEmail + "."));
+      rout.appendChild(h("p","hint","No intake endpoint on this copy — nothing was sent. Write to " +
+        CFG.contactEmail + " and keep \"Ref " + lref + "\" in the subject — otherwise we cannot tell which letter you are answering."));
       rout.appendChild(a);
     });
   });
@@ -661,17 +670,28 @@
       submitRequest(payload).then(function(r){
         st.textContent = "queued · " + (r.receipt || "ok");
       }).catch(function(){
-        st.textContent = "opening your mail app…";
-        location.href = mailtoFor((window.__ZT_SUBJECT || "Record sheet — Ref ") + (window.__CODE||"DIRECT"), payload);
+        var zref = window.__CODE || "DIRECT";
+        st.textContent = "opening your mail app… if nothing opens, use the address below";
+        location.href = mailtoFor((window.__ZT_SUBJECT || "Record sheet — Ref ") + zref, payload);
+        var fb = $("ztfallback");
+        if(fb){
+          fb.innerHTML = "";
+          fb.appendChild(document.createTextNode("No mail app on this machine? Copy "));
+          var em = document.createElement("b"); em.textContent = CFG.contactEmail; fb.appendChild(em);
+          fb.appendChild(document.createTextNode(" and put "));
+          var rf = document.createElement("b"); rf.textContent = "Ref " + zref; fb.appendChild(rf);
+          fb.appendChild(document.createTextNode(" in the subject — otherwise we cannot tell which letter you are answering."));
+          fb.style.display = "block";
+        }
       }).then(function(){ zt.disabled = false; });
     });
   }
 
-  /* 明文邮箱一键复制 */
+  /* 明文邮箱一键复制：连 Ref 一起复制，粘进正文也能反查 */
   var copyBtn = $("copy");
   if(copyBtn){
     copyBtn.addEventListener("click", function(){
-      var t = CFG.contactEmail;
+      var t = CFG.contactEmail + (window.__CODE ? "\nRef " + window.__CODE : "");
       var done = function(){ copyBtn.textContent = "Copied"; setTimeout(function(){ copyBtn.textContent = "Copy"; }, 1600); };
       if(navigator.clipboard && navigator.clipboard.writeText){
         navigator.clipboard.writeText(t).then(done).catch(function(){ copyBtn.textContent = t; });
@@ -686,6 +706,12 @@
   // 来源码：印在信上的 ?c=XXXX，用来分辨哪封信带来的访问
   var code = (new URLSearchParams(location.search).get("c")||"").toUpperCase();
   if(code){ $("srcnote").textContent = "Ref " + code; }
+  // 复制按钮旁常驻提示：让人知道 Ref 不能丢（归因全靠它）
+  var copyRef = $("copyref");
+  if(copyRef){
+    copyRef.textContent = " Keep \"Ref " + (code || "DIRECT") +
+      "\" in the subject — without it we cannot tell which letter you are answering.";
+  }
   $("stamp").textContent = "local check · " + new Date().toLocaleDateString();
 })();
 </script>
