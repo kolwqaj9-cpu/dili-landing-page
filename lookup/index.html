@@ -79,6 +79,18 @@
          border-radius:6px;padding:3px 8px;margin-left:8px;vertical-align:2px}
   .kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#f1f3f5;border:1px solid var(--line);
        border-radius:6px;padding:2px 7px;font-size:13px}
+  /* 访问码入口（A2 修复）：纸上那串码从这里进，不要求扫码 */
+  .codebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 18px;
+           padding:14px 16px;border:1px solid #d7e3ef;background:#f7fafd;border-radius:12px}
+  .codebar .cb-label{font-size:14.5px;color:var(--ink2);flex:1 1 240px;min-width:180px}
+  .codebar input{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15px;
+                 letter-spacing:.08em;text-transform:uppercase;padding:9px 12px;border:1px solid #c3d2e2;
+                 border-radius:8px;background:#fff;color:var(--ink);width:150px;outline:none}
+  .codebar input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(31,78,121,.12)}
+  .codebar button{font-size:14.5px;font-weight:600;padding:9px 18px;border-radius:8px;
+                  border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+  .codebar button:hover{filter:brightness(1.06)}
+  .codebar .cb-err{flex:1 1 100%;font-size:13px;color:var(--red);display:none}
   /* 零输入条 + 明文邮箱 */
   .ztbar{display:none;margin:0 0 18px;padding:16px 18px;border:1px solid #cddcec;background:#f4f8fc;
          border-radius:12px;align-items:center;gap:14px;flex-wrap:wrap}
@@ -116,6 +128,15 @@
     contract records behind them and return a one-page red / amber / green snapshot — the same
     page we hand to underwriters and post-close risk teams.
   </p>
+
+  <!-- 访问码入口（A2）：不等扫码，照纸上那串码敲进来也能直达 -->
+  <form class="codebar" id="cbar" autocomplete="off" novalidate>
+    <label class="cb-label" for="cinput">Have a code from our letter?</label>
+    <input id="cinput" name="c" type="text" maxlength="12" inputmode="text" spellcheck="false"
+           autocapitalize="characters" aria-label="Access code printed on your letter" placeholder="e.g. B2GVRJ">
+    <button type="submit" id="cgo">Go</button>
+    <div class="cb-err" id="cberr"></div>
+  </form>
 
   <!-- 零输入一键索取：只在带 ?c= 时出现 -->
   <div class="ztbar" id="ztbar">
@@ -274,6 +295,18 @@
 (function(){
   "use strict";
   var V = {
+    /* DIR（A3 修复）：第 1 批裸码（?c=AH96AK 这类 6 位）走这一版。
+       除 title / 三个 placeholder / zt 外**一律不给字段** —— set() 遇到 null 就跳过，
+       所以卡车/联邦承包商文案保持静态底稿原文，一个字不动。
+       k1ph 等必须显式给：下面那句 $("k1").placeholder = cfg.k1ph || "" 缺省会把占位符清空。 */
+    DIR: {
+      title: "Federal Record Snapshot — carrier & contractor red flags",
+      k1ph: "e.g. 86876",
+      k2ph: "e.g. WZWRLY4G3PL8",
+      k3ph: "",
+      zt: "No form, no fields. We already know which sheet your letter came from.",
+      ztsubject: "Record sheet request — Ref "
+    },
     B2: {
       title: "NYC elevator & boiler violations — one page per building",
       brand: "NYC Building Compliance Sheet",
@@ -469,7 +502,9 @@
   var CFG = {
     // 由 20_landing/site_config.json 生成时替换；也可手工改
     contactEmail: "tony@dilisights.com",
-    intakeApi: "/api/intake",
+    // A1 修复：真端点（Cloudflare Worker + Durable Object）。同域 /api/intake 是静态托管，
+    // 只会 405，不要再指回去。Worker 侧已开 CORS，只放行 dilisights.com。
+    intakeApi: "https://dilisights-intake.kolwqaj9.workers.dev/",
     demoCodes: ["DEMO01"]
   };
 
@@ -564,8 +599,44 @@
       "&body=" + encodeURIComponent(JSON.stringify(payload, null, 1));
   }
 
+  /* ── 访问码入口（A2 修复）：纸上那串码不该被当成 USDOT 去验 ── */
+  var PREFIX_RE = /^(?:B2|OR3|CHI4)[A-Z0-9]{2,8}$/;
+  function normCode(v){ return (v||"").toUpperCase().replace(/[^A-Z0-9]/g, ""); }
+  function isCodeLike(v){
+    var c = normCode(v);
+    if(c.length < 4 || c.length > 12) return "";
+    if(PREFIX_RE.test(c)) return c;                      // B2GVRJ / OR3Y6EW / CHI4AQCJ
+    if(c.length === 6 && /[A-Z]/.test(c)) return c;       // 第 1 批 6 位裸码 AH96AK
+    return "";
+  }
+  function goCode(c){ location.href = location.pathname + "?c=" + encodeURIComponent(c); }
+
+  (function(){
+    var bar = $("cbar"), inp = $("cinput"), cerr = $("cberr");
+    if(!bar || !inp || !cerr) return;
+    bar.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      var c = normCode(inp.value);
+      if(c.length < 4){
+        cerr.textContent = "That is shorter than any code we print — it is the 6–8 characters under the QR.";
+        cerr.style.display = "block"; inp.focus(); return;
+      }
+      cerr.style.display = "none";
+      goCode(c);
+    });
+  })();
+
   $("tf").addEventListener("submit", function(ev){
     ev.preventDefault();
+    /* 误把访问码填进 USDOT 框：直接带去它该去的地方，不再报 "Not a USDOT or UEI" */
+    var codeHit = "";
+    [$("k1"), $("k2"), $("k3")].some(function(el){
+      if(!el || !el.value) return false;
+      var c = isCodeLike(el.value);
+      if(c && !DEMO[c]){ codeHit = c; return true; }
+      return false;
+    });
+    if(codeHit){ goCode(codeHit); return; }
     if(VKEY !== "DIR"){
       /* 变体页不做本地查表：统一走回执 + 明文邮箱，避免假结果 */
       out.innerHTML = ""; err.style.display="none";
@@ -580,7 +651,7 @@
       submitRequest(payload).then(function(r){
         out.appendChild(h("p","hint","Request " + (r.receipt||payload.ref) + " received — " + new Date().toLocaleTimeString()));
       }).catch(function(){
-        out.appendChild(h("p","hint","Nothing left this page. Send it to us instead — the key list is already in the message:"));
+        out.appendChild(h("p","hint","The connection dropped and nothing reached us. Send it by mail instead — the key list is already in the message:"));
         var a = document.createElement("a");
         a.href = mailtoFor("Record sheet request — Ref " + (window.__CODE||"DIRECT") + " — " + keys.length + " key(s)", payload);
         a.textContent = "Email " + CFG.contactEmail;
@@ -603,8 +674,7 @@
 
     var pending = keys.filter(function(k){ return !DEMO[k.key]; });
     if(pending.length){
-      var note = h("p","hint","Not in our local demo yet: " + pending.map(function(k){ return k.type+" "+k.key; }).join(" · ") +
-        ". Sending it to us now — the page comes back by email, nothing else.");
+      var note = h("p","hint","Sending it to our desk now — the page comes back by email, usually inside one business day.");
       out.appendChild(note);
     }
 
@@ -616,8 +686,8 @@
       out.appendChild(s);
     }).catch(function(){
       var dref = code || "DIRECT";
-      out.appendChild(h("p","hint","Saved locally. Nothing was sent. Write to " + CFG.contactEmail +
-        " and keep \"Ref " + dref + "\" in the subject — the run is already in the message."));
+      out.appendChild(h("p","hint","The connection dropped and nothing reached us. If it happens again, email " + CFG.contactEmail +
+        " with \"Ref " + dref + "\" in the subject — we will run it by hand."));
       var a3 = document.createElement("a");
       a3.href = mailtoFor("Record sheet request — Ref " + dref, payload);
       a3.textContent = "Open this in your mail client (Ref " + dref + " pre-filled)";
@@ -653,8 +723,8 @@
       a.href = mailtoFor("Record sheet request — Ref " + lref, payload);
       a.textContent = "Open this in your mail client (Ref " + lref + " pre-filled)";
       a.style.fontSize="14.5px";
-      rout.appendChild(h("p","hint","No intake endpoint on this copy — nothing was sent. Write to " +
-        CFG.contactEmail + " and keep \"Ref " + lref + "\" in the subject — otherwise we cannot tell which letter you are answering."));
+      rout.appendChild(h("p","hint","The connection dropped and nothing reached us. Email " +
+        CFG.contactEmail + " with \"Ref " + lref + "\" in the subject — otherwise we cannot tell which letter you are answering."));
       rout.appendChild(a);
     });
   });
