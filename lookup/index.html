@@ -614,6 +614,8 @@
   (function(){
     var bar = $("cbar"), inp = $("cinput"), cerr = $("cberr");
     if(!bar || !inp || !cerr) return;
+    /* 已经是带码进来的：把码填进去，改错字比空白框友好；不隐藏，免得打错一个字母就没救 */
+    if(window.__CODE) inp.value = window.__CODE;
     bar.addEventListener("submit", function(ev){
       ev.preventDefault();
       var c = normCode(inp.value);
