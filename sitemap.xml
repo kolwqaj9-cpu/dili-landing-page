@@ -1,17 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://dilisights.com/</loc><lastmod>2026-11-17</lastmod></url>
-  <url><loc>https://dilisights.com/form5500.html</loc><lastmod>2026-11-17</lastmod></url>
-  <url><loc>https://dilisights.com/publications.html</loc><lastmod>2026-11-17</lastmod></url>
-  <url><loc>https://dilisights.com/about.html</loc><lastmod>2026-11-17</lastmod></url>
-  <url><loc>https://dilisights.com/data.html</loc><lastmod>2026-11-17</lastmod></url>
-  <url><loc>https://dilisights.com/solutions.html</loc><lastmod>2026-11-17</lastmod></url>
-  <url><loc>https://dilisights.com/technology.html</loc><lastmod>2026-11-17</lastmod></url>
-  <url><loc>https://dilisights.com/border-traffic.html</loc><lastmod>2026-11-17</lastmod></url>
-  <url><loc>https://dilisights.com/contact.html</loc><lastmod>2026-11-17</lastmod></url>
-  <url><loc>https://dilisights.com/compliance.html</loc><lastmod>2026-11-17</lastmod></url>
-  <url><loc>https://dilisights.com/pay.html</loc><lastmod>2026-11-17</lastmod></url>
-  <url><loc>https://dilisights.com/samples.html</loc><lastmod>2026-11-17</lastmod></url>
-  <url><loc>https://dilisights.com/privacy.html</loc><lastmod>2026-11-17</lastmod></url>
-  <url><loc>https://dilisights.com/terms.html</loc><lastmod>2026-11-17</lastmod></url>
+  <url><loc>https://dilisights.com/</loc><lastmod>2026-12-08</lastmod><priority>1.0</priority></url>
+  <url><loc>https://dilisights.com/about.html</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://dilisights.com/compliance.html</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://dilisights.com/publications.html</loc><lastmod>2026-12-08</lastmod><priority>0.5</priority></url>
+  <url><loc>https://dilisights.com/form5500.html</loc><lastmod>2026-12-08</lastmod><priority>0.5</priority></url>
+  <url><loc>https://dilisights.com/border-traffic.html</loc><lastmod>2026-12-08</lastmod><priority>0.5</priority></url>
+  <url><loc>https://dilisights.com/contact.html</loc><lastmod>2026-12-08</lastmod><priority>0.5</priority></url>
+  <url><loc>https://dilisights.com/privacy.html</loc><lastmod>2026-12-08</lastmod><priority>0.5</priority></url>
+  <url><loc>https://dilisights.com/terms.html</loc><lastmod>2026-12-08</lastmod><priority>0.5</priority></url>
 </urlset>
