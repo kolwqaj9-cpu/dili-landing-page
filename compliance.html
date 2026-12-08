@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>If you got a note &mdash; Dilisights</title>
-<meta name="description" content="You received a note, a clip or a private link from Dilisights. Here is who we are, what we do, why you got it, and how to make it stop in one line.">
+<title>Data sources, corrections and opt-out &mdash; Dilisights</title>
+<meta name="description" content="Where Dilisights datasets come from, how to correct or remove a row about your organisation, and how to stop hearing from us.">
 <link rel="canonical" href="https://dilisights.com/compliance.html">
 <link rel="stylesheet" href="site.css">
 </head>
@@ -12,48 +12,76 @@
 <header class="bar">
   <a class="brand" href="index.html">Dilisights</a>
   <nav>
-    <a href="solutions.html">What we do</a>
-    <a href="data.html">Where the leads come from</a>
-    <a href="border-traffic.html">Border freight lookup</a>
-    <a href="technology.html">How it works</a>
+    <a href="index.html#publish">What we publish</a>
+    <a href="index.html#method">How we build it</a>
     <a href="publications.html">Research</a>
-    <a href="form5500.html">Form 5500</a>
-    <a href="pay.html">Pricing</a>
-    <a href="compliance.html">If you got a note</a>
     <a href="about.html">Company</a>
     <a href="contact.html">Contact</a>
   </nav>
 </header>
 <main>
-  <p class="kicker">For anyone who received a note, a clip or a private link</p>
+  <p class="kicker">For anyone who received a note, or found their organisation in one of our datasets</p>
   <h1>Here is who wrote to you.</h1>
   <div class="note">
-    <p>The message came from <strong>Dilisights</strong>, the operating name of Strata Data LLC, a B2B digital marketing company in New Mexico, United States. We operate reference properties for industrial buyers and we connect those buyers with service providers. We are not the equipment maker whose manual appears in a clip, we are not your company, and we are not an employee or agent of either.</p>
+    <p>The message came from <strong>Dilisights</strong>, the operating name of Strata Data LLC, a New Mexico
+    company that publishes compliance datasets built from public records. We are not your company, we are not an
+    employee or agent of yours, and we are not a law firm or an accounting firm. This page says where our data
+    comes from, how to correct it, and how to make us stop writing to you.</p>
   </div>
 
   <h2>Why you got it</h2>
-  <p>One of four reasons &mdash; the note will say which.</p>
+  <p>One of three reasons &mdash; the note will say which.</p>
   <ol>
-    <li><strong>You may be able to take the work.</strong> You are a third-party logistics provider, freight forwarder or electrical contractor, and a buyer using one of our properties described a job that fits what you do. We wrote to ask whether you want inquiries like that one.</li>
-    <li><strong>You asked us to find someone.</strong> You used one of our properties and asked for a provider. We are confirming what we sent you and where it went.</li>
-    <li><strong>A document of yours is on one of our pages.</strong> We built a reference page from a manual, catalog or public record that was already published. The page cites the source and the page number. If you want it taken down, say so and we will.</li>
-    <li><strong>Your plan's Form 5500 was in the public file.</strong> The note was signed <strong>Research &amp; Benchmark Group &middot; Strata Data LLC</strong>, mentioned a figure for broker compensation and a participant count, and asked you for nothing at all. That is our public-filing work, not a sales letter. Where every figure came from, and how to stop it, is set out on <a href="form5500.html">this page</a>.</li>
+    <li><strong>Your organisation appears in a published dataset.</strong> Every row we ship is built from a filing
+    a government already publishes: federal award records from USAspending, single-audit submissions from the
+    Federal Audit Clearinghouse, or a corporate register. If your organisation is in a list, the row states which
+    source it came from and the date we pulled it. See <a href="#correction">correcting a row</a>.</li>
+    <li><strong>Your plan's Form 5500 was in the public file.</strong> The note was signed
+    <strong>Research &amp; Benchmark Group &middot; Strata Data LLC</strong>, mentioned a figure for carrier
+    compensation and a participant count, and asked you for nothing at all. That was public-filing work, not a sales
+    letter. Where every figure came from, and how to stop it, is set out on
+    <a href="form5500.html">this page</a>.</li>
+    <li><strong>Someone is using our name.</strong> A real message from us carries a reply address at
+    <strong>dilisights.com</strong> and a plain link. We do not use a tracking shortener and we do not pretend to
+    be an internal ticket, a purchase order or a notice from inside your company. If a message about us does not
+    look like that, treat it as junk and tell us.</li>
   </ol>
 
-  <h2>What the message should look like</h2>
-  <p>A real company name, a real reply address at <strong>dilisights.com</strong>, and a plain link. It does not use a tracking shortener, and it does not pretend to be an internal ticket, a purchase order or a notice from inside your company. If a message about us does not look like that, treat it as junk and tell us &mdash; someone may be using our name.</p>
+  <h2 id="correction">Correcting or removing a row</h2>
+  <p>Write to <a href="mailto:tony@dilisights.com?subject=correction">tony@dilisights.com</a> with
+  <strong>correction</strong> in the subject line, name the organisation, and say what is wrong. Three outcomes,
+  and we will tell you which one applies:</p>
+  <ul>
+    <li><strong>We were wrong.</strong> The row is corrected in the next build and the file is reissued. We say
+    which it was.</li>
+    <li><strong>We were right but the record has moved.</strong> A filing was made after our pull date. We re-pull,
+    the row leaves the list, and we tell you the date it cleared.</li>
+    <li><strong>We were right, and the row stays.</strong> A public filing that has not been made is a fact about a
+    public filing. We will still remove your organisation from any mailing at your request &mdash; see below.</li>
+  </ul>
+
+  <h2>What our datasets are, and are not</h2>
+  <p>We reconcile public filings against each other and report what we find. We do not perform audits, we do not
+  determine whether an organisation was legally required to file anything, and nothing we publish is legal, audit,
+  tax or accounting advice. Every row carries a grade: <strong>A</strong> means the entity filed in a prior year and
+  is absent this year, <strong>B</strong> means we found no record, and <strong>C</strong> means the entity class is
+  uncertain and the row is withheld from anything we ship. The methodology is published in full on the
+  <a href="index.html#method">main page</a>.</p>
 
   <h2>If you do not want to hear from us again</h2>
-  <p>Reply with one line &mdash; any line will do &mdash; or write to <a href="mailto:tony@dilisights.com?subject=stop">tony@dilisights.com</a> with <strong>stop</strong> in the subject. We take you off the list and confirm by mail. We do not pass your details to anyone else, and we do not sell the same inquiry to two clients.</p>
-
-  <h2>If you are a buyer and want out</h2>
-  <p>Write the same address with <strong>remove</strong> in the subject and we delete your inquiry rather than passing it on. If it has already gone to a provider, we will tell you which one so you can deal with them directly. <a href="privacy.html">Privacy</a>.</p>
+  <p>Reply with one line &mdash; any line will do &mdash; or write to
+  <a href="mailto:tony@dilisights.com?subject=stop">tony@dilisights.com</a> with <strong>stop</strong> in the
+  subject. We take you off the list and confirm by mail. This does not require you to accept any correction
+  request, and it does not change whether your organisation appears in a public dataset.</p>
 
   <h2>Who we are</h2>
-  <p>Dilisights is the operating name of Strata Data LLC, Albuquerque, New Mexico. <a href="about.html">Company details</a>, or write <a href="mailto:tony@dilisights.com">tony@dilisights.com</a>. Voicemail on <a href="tel:+15052014040">+1 505 201 4040</a>.</p>
+  <p>Dilisights is the operating name of Strata Data LLC, Albuquerque, New Mexico.
+  <a href="about.html">Company details</a>, or write
+  <a href="mailto:tony@dilisights.com">tony@dilisights.com</a>. Voicemail on
+  <a href="tel:+15052014040">+1 505 201 4040</a>.</p>
 </main>
 <footer>
-  <p>Dilisights &middot; operated by Strata Data LLC &middot; <a href="mailto:tony@dilisights.com">tony@dilisights.com</a> &middot; +1 505 201 4040 &middot; not a broker, a carrier or a licensed contractor</p>
+  <p>Dilisights &middot; operated by Strata Data LLC &middot; <a href="mailto:tony@dilisights.com">tony@dilisights.com</a> &middot; +1 505 201 4040 &middot; not a law firm, not an accounting firm, not an audit provider</p>
   <p><a href="about.html">Company</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a></p>
 </footer>
 <script src="analytics.js"></script>
