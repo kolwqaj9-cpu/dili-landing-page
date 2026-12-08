@@ -3,192 +3,259 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dilisights &mdash; customer acquisition for 3PL, freight forwarders and commercial electricians | operated by Strata Data LLC</title>
-<meta name="description" content="Dilisights, operated by Strata Data LLC, is a B2B digital marketing company. We run industrial reference properties and deliver qualified client inquiries to third-party logistics (3PL) providers, freight forwarders and commercial electricians.">
+<title>Dilisights &mdash; public-record compliance &amp; regulatory data</title>
+<meta name="description" content="We reconcile what agencies report spending against what recipients report receiving &mdash; and publish which entities owe a single audit and never filed one.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dilisights">
+<meta property="og:title" content="Dilisights &mdash; public-record compliance &amp; regulatory data">
+<meta property="og:description" content="We reconcile what agencies report spending against what recipients report receiving &mdash; and publish which entities owe a single audit and never filed one.">
+<meta property="og:url" content="https://dilisights.com/">
+<meta property="og:image" content="https://dilisights.com/banner_1500x500.png">
+<meta property="og:image:width" content="1500">
+<meta property="og:image:height" content="500">
+<meta property="og:image:alt" content="Dilisights &mdash; public-record compliance and regulatory data">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dilisights &mdash; public-record compliance &amp; regulatory data">
+<meta name="twitter:description" content="Which entities hold $1M+ in federal awards and have no single audit on file. Ohio FY2025: 34 of 194.">
+<meta name="twitter:image" content="https://dilisights.com/banner_1500x500.png">
 <link rel="canonical" href="https://dilisights.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="favicon.svg">
+<link rel="apple-touch-icon" href="avatar_400.png">
 <link rel="stylesheet" href="site.css">
 <style>
-/* 落地页首屏（cold-email landing）——样式全部限定在 .lm 命名空间 */
-.lm .kicker{font-family:Arial,Helvetica,sans-serif;font-size:13px;letter-spacing:.14em;
-  text-transform:uppercase;color:#0b5cad;font-weight:700;margin-bottom:14px}
-.lm h1{font-size:clamp(30px,5vw,44px);line-height:1.15;letter-spacing:-.01em;margin-top:8px}
-.lm .sub{font-size:18px;color:#5b6675;margin-top:14px;max-width:640px}
-.lm .demo{background:#ffffff;border:1px solid #e2e8ef;border-radius:12px;
-  margin:32px 0 8px;box-shadow:0 1px 3px rgba(16,24,40,.06);overflow:hidden}
-.lm .demo-head{font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#5b6675;
-  padding:10px 18px;border-bottom:1px solid #e2e8ef;background:#fbfcfe}
-.lm .searchbar{display:flex;gap:10px;padding:18px}
-.lm .searchbar input{flex:1;font-size:18px;padding:12px 16px;border:1.5px solid #e2e8ef;
-  border-radius:8px;font-family:Consolas,Menlo,monospace;outline:none}
-.lm .searchbar input:focus{border-color:#0b5cad}
-.lm .searchbar .go{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:15px;
-  background:#0b5cad;color:#fff;border:none;border-radius:8px;padding:12px 22px;cursor:pointer}
-.lm .searchbar .go:hover{background:#094a89}
-.lm table{width:100%;border-collapse:collapse;font-size:14px}
-.lm th{font-family:Arial,Helvetica,sans-serif;text-align:left;font-size:11px;letter-spacing:.08em;
-  text-transform:uppercase;color:#5b6675;padding:8px 18px;border-top:1px solid #e2e8ef;
-  background:#fbfcfe}
-.lm td{padding:10px 18px;border-top:1px solid #e2e8ef}
-.lm td.num{font-family:Consolas,Menlo,monospace;font-weight:600;white-space:nowrap}
-.lm tr.hit td{background:#fff7e0}
-.lm .nomatch{padding:22px 18px;color:#5b6675;font-style:italic;border-top:1px solid #e2e8ef;display:none}
-.lm .hint{font-family:Arial,Helvetica,sans-serif;font-size:12.5px;color:#5b6675;padding:0 18px 14px}
-.lm .reply{margin:34px 0 10px}
-.lm .reply a.btn2{display:inline-block;font-family:Arial,Helvetica,sans-serif;font-weight:700;
-  font-size:16px;background:#0b5cad;color:#fff;text-decoration:none;
-  padding:14px 26px;border-radius:8px}
-.lm .reply a.btn2:hover{background:#094a89}
-.lm .reply .also{font-size:14px;color:#5b6675;margin-top:10px}
+/* homepage additions. Palette is pulled from the existing site.css (ink #1a1a1a,
+   cream #f4efe4, rule #d7cbb8) plus one accent, so the homepage does not look
+   pasted in from a different site. Scoped to .dh/.chain/.dt only. */
+main{max-width:820px}
+.dh{padding:6px 0 2px}
+.dh .kicker{font-family:Arial,Helvetica,sans-serif;font-size:12.5px;letter-spacing:.15em;
+  text-transform:uppercase;color:#0b5cad;font-weight:700;margin:0 0 14px}
+.dh h1{font-size:clamp(29px,4.4vw,45px);line-height:1.12;letter-spacing:-.015em;margin:0}
+.dh .sub{font-size:18.5px;line-height:1.58;color:#3f3a31;margin:18px 0 0;max-width:700px}
+.dh .src{font-family:Arial,Helvetica,sans-serif;font-size:12.5px;color:#8a8172;margin:13px 0 0}
+
+.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:32px 0 4px;
+  border:1px solid #d7cbb8;border-radius:6px;overflow:hidden;background:#fffdf8}
+.chain div{padding:15px 16px;border-right:1px solid #d7cbb8;min-width:0}
+.chain div:last-child{border-right:none}
+.chain b{display:block;font-family:Consolas,Menlo,monospace;font-size:23px;line-height:1.1;
+  color:#1a1a1a;font-weight:700}
+.chain span{display:block;font-family:Arial,Helvetica,sans-serif;font-size:11px;
+  letter-spacing:.05em;text-transform:uppercase;color:#8a8172;margin-top:7px;line-height:1.35}
+.chain .hot{background:#eef3f9}
+.chain .hot b{color:#0b5cad}
+
+.dt{width:100%;border-collapse:collapse;font-size:14.5px;background:#fffdf8;
+  border:1px solid #d7cbb8;margin:24px 0 0;font-family:Arial,Helvetica,sans-serif}
+.dt caption{caption-side:top;text-align:left;font-size:12px;color:#6b6255;padding:10px 15px;
+  background:#f7f2e7;border-bottom:1px solid #d7cbb8;line-height:1.45}
+.dt th{text-align:left;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;
+  color:#6b6255;padding:8px 15px;background:#f7f2e7;border-bottom:1px solid #d7cbb8;font-weight:700}
+.dt td{padding:10px 15px;border-top:1px solid #ece4d5;vertical-align:top}
+.dt td.n{font-family:Consolas,Menlo,monospace;white-space:nowrap;font-weight:600;font-size:13.5px}
+.dt td.r{text-align:right}
+.dt .ga{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;
+  background:#eef3f9;color:#0b5cad;border:1px solid #cfdff0;border-radius:3px;
+  padding:1px 5px;margin-right:7px;vertical-align:1px}
+.cta{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:24px 0 0}
+.cta .fine{font-family:Arial,Helvetica,sans-serif;font-size:12.5px;color:#8a8172;margin:0}
+.grade-list{font-size:17px;line-height:1.65;padding-left:20px;margin:10px 0 0}
+.grade-list b{color:#0b5cad;font-family:Arial,Helvetica,sans-serif}
+@media(max-width:620px){
+  .chain{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chain div:nth-child(2){border-right:none}
+  .chain div:nth-child(1),.chain div:nth-child(2){border-bottom:1px solid #d7cbb8}
+
+  /* 5 columns cannot fit 380px of content; stack the row instead of scrolling,
+     because a horizontally scrolling table on a phone hides the one number
+     that matters (days past due). */
+  .dt{display:block;border:none;background:transparent}
+  .dt caption{display:block;background:transparent;border:none;padding:0 0 8px}
+  .dt thead{display:none}
+  .dt tbody,.dt tr,.dt td{display:block;width:auto}
+  .dt tr{background:#fffdf8;border:1px solid #d7cbb8;border-radius:6px;
+    padding:12px 13px;margin-bottom:10px}
+  .dt td{border:none;padding:2px 0;text-align:left}
+  .dt td.r{text-align:left}
+  .dt td.ent{font-weight:700;margin-bottom:6px;line-height:1.35}
+  .dt td[data-l]::before{content:attr(data-l);display:inline-block;width:118px;
+    font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:#8a8172}
+}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","@id":"https://dilisights.com/#organization",
-"name":"Strata Data LLC","legalName":"Strata Data LLC","alternateName":"Dilisights",
-"url":"https://dilisights.com/","description":"Dilisights, operated by Strata Data LLC, is a B2B digital marketing company. It operates industrial reference properties and delivers qualified client inquiries to third-party logistics providers, freight forwarders and commercial electrical contractors.",
+"name":"Dilisights","legalName":"Strata Data LLC","alternateName":"Strata Data LLC",
+"url":"https://dilisights.com/","logo":"https://dilisights.com/avatar_400.png",
+"description":"Dilisights, operated by Strata Data LLC, publishes compliance datasets built from public records: federal award reconciliation and single-audit gap detection under 2 CFR 200, and regulatory registry lookups.",
 "email":"tony@dilisights.com","telephone":"+1-505-201-4040",
 "address":{"@type":"PostalAddress","streetAddress":"1209 Mountain Road Pl NE, Ste N","addressLocality":"Albuquerque","addressRegion":"NM","postalCode":"87110","addressCountry":"US"},
 "founder":{"@type":"Person","name":"Zhihai Wu","sameAs":["https://orcid.org/0009-0009-4221-1985"]},
+"foundingDate":"2026-03-03",
 "sameAs":["https://orcid.org/0009-0009-4221-1985","https://doi.org/10.5281/zenodo.23309339","https://doi.org/10.5281/zenodo.23331342"],
 "identifier":[{"@type":"PropertyValue","name":"ORCID","value":"0009-0009-4221-1985"},{"@type":"PropertyValue","name":"D-U-N-S","value":"149984607"}],
 "areaServed":{"@type":"Country","name":"United States"},
-"contactPoint":[{"@type":"ContactPoint","contactType":"customer service","email":"tony@dilisights.com","telephone":"+1-505-201-4040","availableLanguage":"en"}],
-"knowsAbout":["lead generation","customer acquisition","third-party logistics","freight forwarding","commercial electrical services","industrial reference data"]}
+"contactPoint":[{"@type":"ContactPoint","contactType":"sales","email":"tony@dilisights.com","telephone":"+1-505-201-4040","availableLanguage":"en"}],
+"knowsAbout":["single audit","2 CFR 200","Uniform Guidance","federal award data","USAspending","Federal Audit Clearinghouse","regulatory compliance databases","public records","open data"]}
 </script>
 </head>
 <body>
 <header class="bar">
   <a class="brand" href="index.html">Dilisights</a>
   <nav>
-    <a href="solutions.html">What we do</a>
-    <a href="data.html">Where the leads come from</a>
-    <a href="border-traffic.html">Border freight lookup</a>
-    <a href="technology.html">How it works</a>
-    <a href="samples.html">Writing sample</a>
+    <a href="#publish">What we publish</a>
+    <a href="#method">How we build it</a>
     <a href="publications.html">Research</a>
-    <a href="form5500.html">Form 5500</a>
-    <a href="pay.html">Pricing</a>
-    <a href="compliance.html">If you got a note</a>
     <a href="about.html">Company</a>
     <a href="contact.html">Contact</a>
   </nav>
 </header>
 
 <main>
-  <div class="lm">
-    <p class="kicker">Dilisights &middot; Parts lookup, built from your own catalogs</p>
-    <h1>Type the number.<br>Get the answer.</h1>
-    <p class="sub">One box that searches your public catalogs and line cards &mdash; and shows
-    the page every answer came from. Try it right now with the sample data below.</p>
-
-    <div class="demo">
-      <div class="demo-head">LIVE DEMO &mdash; 6 sample rows from a real distributor line card</div>
-      <div class="searchbar">
-        <input id="q" type="text" placeholder="Try: C33, GGPD, or 14-115" autocomplete="off">
-        <button class="go" onclick="doSearch()">Look it up</button>
-      </div>
-      <table id="resultTable">
-        <thead><tr><th>Part number</th><th>What it is</th><th>Answer source</th></tr></thead>
-        <tbody id="rows"></tbody>
-      </table>
-      <div class="nomatch" id="nomatch"></div>
-      <div class="hint" id="hint">Type a part number (or a fragment) and press Enter &mdash; no match shows you exactly what a miss looks like, too.</div>
-    </div>
-
-    <div class="reply">
-      <a class="btn2" href="mailto:tony@dilisights.com?subject=Yes%20%E2%80%94%20build%20one%20from%20our%20catalog&amp;body=Yes%2C%20please%20build%20one%20from%20our%20catalog.%20%28One-word%20reply%20works%20too%3A%20just%20send%20%22yes%22.%29">
-        Reply &ldquo;yes&rdquo; &mdash; I&rsquo;ll build one from your catalog</a>
-      <p class="also">Prefer to just reply to the email? A one-word answer &mdash; yes or no &mdash; is enough.
-      Not relevant? Reply &ldquo;no&rdquo; and I won&rsquo;t follow up.</p>
-    </div>
+  <div class="dh">
+    <p class="kicker">Public-record compliance &amp; regulatory data</p>
+    <h1>The list the government says it cannot produce.</h1>
+    <p class="sub">2 CFR 200 requires a single audit from every non-federal entity that spends
+    $1,000,000 or more in federal awards. The Federal Audit Clearinghouse holds the filings &mdash;
+    but, per <strong>GAO-24-106173</strong>, it cannot identify the recipients that were required
+    to file and didn&rsquo;t. We compute that set, grade every row, and publish the method.</p>
+    <p class="src">Ohio, audit_year 2025 &middot; built from api.usaspending.gov + api.fac.gov &middot; as of 2026-12-08</p>
   </div>
 
-  <p class="lead">Dilisights is the operating name of Strata Data LLC, a New Mexico company. Strata Data LLC is a B2B digital marketing company. We run reference properties that industrial buyers already use, and we deliver the client inquiries that come out of them to third-party logistics providers, freight forwarders and commercial electricians. We are paid by those providers for the inquiries we deliver.</p>
-  <p>We also publish work built from public federal filings under the name <strong>Research &amp; Benchmark Group</strong> &mdash; the same company, the same address, the same mailbox. If you are here because of a letter about your <strong>Form 5500</strong> Schedule&nbsp;A figures, that letter is explained in full on <a href="form5500.html">one page</a>: where each number came from, what we do not do, and how to make it stop.</p>
-  <p>
-    <a class="btn" href="solutions.html">What we do</a>
-    <a class="btn ghost" href="contact.html">Talk to us</a>
-  </p>
-
-  <ul class="cards">
-    <li>
-      <h2>Who we serve</h2>
-      <p>Third-party logistics (3PL) providers, freight forwarders and commercial electrical contractors serving industrial and commercial clients in the United States. <a href="solutions.html">What we do for them</a>.</p>
-    </li>
-    <li>
-      <h2>Where the inquiries come from</h2>
-      <p>Our own reference properties: page-cited lookups built from manuals and parts catalogs a maker already publishes, and reports built from public federal records. Industrial buyers arrive looking for an answer, and some of them need someone to do the work. <a href="data.html">The properties</a> &mdash; or try the <a href="border-traffic.html">border truck crossing lookup</a>, free and open to anyone.</p>
-    </li>
-    <li>
-      <h2>How we get paid</h2>
-      <p>By the service provider, for inquiries delivered. No monthly retainer is required to start, we do not take a cut of your invoice, and we do not sell the same inquiry twice. <a href="pay.html">Pricing</a>.</p>
-    </li>
-  </ul>
-
-  <div class="note">
-    <h2>Received a note or a private link from us?</h2>
-    <p>If someone wrote to you with a clip and a private link, this is the company that sent it. <a href="compliance.html">Start here</a> &mdash; and if you would rather not hear from us again, one line is enough to stop it.</p>
+  <div class="chain">
+    <div><b>1,430</b><span>recipients with federal awards</span></div>
+    <div><b>643</b><span>over $1M in the window</span></div>
+    <div><b>194</b><span>in scope under 2 CFR 200</span></div>
+    <div class="hot"><b>34</b><span>no audit on file, 90+ days past due</span></div>
   </div>
 
-  <h2>Company</h2>
-  <dl class="facts">
-    <dt>Operating name</dt><dd>Dilisights</dd>
-    <dt>Legal name</dt><dd>Strata Data LLC</dd>
-    <dt>Entity</dt><dd>Limited liability company, New Mexico, United States</dd>
-    <dt>Line of business</dt><dd>B2B digital marketing &mdash; lead generation and customer acquisition services</dd>
-    <dt>Mail</dt><dd>1209 Mountain Road Pl NE, Ste N, Albuquerque, NM 87110 (our registered agent &mdash; service of process and mail)</dd>
-    <dt>Phone</dt><dd>+1 505 201 4040 (voicemail on 24/7)</dd>
-    <dt>Email</dt><dd><a href="mailto:tony@dilisights.com">tony@dilisights.com</a></dd>
-    <dt>Independent record</dt><dd>Research report and border-freight dataset archived at CERN's Zenodo &mdash; DOIs <a href="https://doi.org/10.5281/zenodo.23309339">10.5281/zenodo.23309339</a> and <a href="https://doi.org/10.5281/zenodo.23331342">10.5281/zenodo.23331342</a> (<a href="publications.html">what we publish</a>)</dd>
-    <dt>Founder</dt><dd>Zhihai Wu</dd>
-    <dt>Researcher identity</dt><dd>ORCID <a href="https://orcid.org/0009-0009-4221-1985">0009-0009-4221-1985</a> &mdash; the founder's ORCID record lists this company (Strata Data LLC, Albuquerque) as his current affiliation</dd>
-    <dt>D-U-N-S</dt><dd>149984607</dd>
-  </dl>
-  <p>Business and credit verification requests: write to us with <strong>verification</strong> in the subject line. <a href="about.html">Company details</a>.</p>
+  <table class="dt">
+    <caption>Ohio FY2025 &middot; five of the 34 &middot; grade A = filed in a prior year, absent this year
+      &middot; Entity names and award figures from public federal filings; full CSV includes UEI, ZIP, and source URLs</caption>
+    <thead>
+      <tr><th>Entity</th><th>City</th><th class="r">Federal awards</th><th class="r">Days past due</th><th class="r">Last filed</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="ent"><span class="ga">A</span> Central State University</td>
+        <td data-l="City">Wilberforce</td>
+        <td class="n r" data-l="Federal awards">$29,711,498</td>
+        <td class="n r" data-l="Days past due">253</td>
+        <td class="n r" data-l="Last filed">FY2023</td>
+      </tr>
+      <tr>
+        <td class="ent"><span class="ga">A</span> Family &amp; Community Services, Inc.</td>
+        <td data-l="City">Ravenna</td>
+        <td class="n r" data-l="Federal awards">$2,957,966</td>
+        <td class="n r" data-l="Days past due">253</td>
+        <td class="n r" data-l="Last filed">FY2023</td>
+      </tr>
+      <tr>
+        <td class="ent"><span class="ga">A</span> Coshocton County Head Start, Inc.</td>
+        <td data-l="City">Coshocton</td>
+        <td class="n r" data-l="Federal awards">$2,892,288</td>
+        <td class="n r" data-l="Days past due">130</td>
+        <td class="n r" data-l="Last filed">FY2024</td>
+      </tr>
+      <tr>
+        <td class="ent"><span class="ga">A</span> Ohio Aerospace Institute</td>
+        <td data-l="City">Brookpark</td>
+        <td class="n r" data-l="Federal awards">$2,323,309</td>
+        <td class="n r" data-l="Days past due">253</td>
+        <td class="n r" data-l="Last filed">FY2022</td>
+      </tr>
+      <tr>
+        <td class="ent"><span class="ga">A</span> Miami Valley Housing Opportunities, Inc.</td>
+        <td data-l="City">Dayton</td>
+        <td class="n r" data-l="Federal awards">$2,272,073</td>
+        <td class="n r" data-l="Days past due">253</td>
+        <td class="n r" data-l="Last filed">FY2024</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="cta">
+    <a class="btn" href="mailto:tony@dilisights.com?subject=Ohio%20FY2025%20single-audit%20gap%20file&amp;body=I%27d%20like%20the%20Ohio%20FY2025%20file.%20Please%20send%20the%20CSV%20and%20the%20method%20note.">Request the Ohio file</a>
+    <a class="btn ghost" href="publications.html">Read the method</a>
+    <p class="fine">Full file: 34 rows, 18 columns, one row per entity, source URL per row.</p>
+  </div>
 </main>
 
+<h2 id="publish">What we publish</h2>
+<ul class="cards">
+  <li>
+    <h2>Single-audit gap lists</h2>
+    <p>Which non-federal entities hold $1,000,000+ in federal awards and have no audit on file at
+    the FAC, 90+ days past due. State by state, with a prior-year flag so you can see who filed
+    last year and stopped.</p>
+  </li>
+  <li>
+    <h2>Federal award reconciliation</h2>
+    <p>What an agency reports obligating against what the recipient reports receiving and spending,
+    joined on UEI with parent rollup and exact normalized-name matching. The gap between the two
+    is where the useful questions are.</p>
+  </li>
+  <li>
+    <h2>Regulatory registries</h2>
+    <p>Companies House CRN and OC licences joined to enforcement and registration records, for
+    counterparties that need to be resolved to a single legal entity before anyone signs.</p>
+  </li>
+</ul>
+
+<h2 id="method">How we build it</h2>
+<p>Every row is derived from a named public source &mdash; <code>api.usaspending.gov</code>,
+<code>api.fac.gov</code>, or the primary registry for the jurisdiction &mdash; and every row
+carries the source it came from. No purchased lists, no scraping of private data, and no fuzzy
+matching on legal names: a wrongly matched entity is worse than a missing one, because the
+missing one costs you a lead and the wrong one costs you credibility.</p>
+
+<p>Every row is graded, so you can tell what is a fact and what is a lead:</p>
+<ul class="grade-list">
+  <li><b>A</b> &mdash; filed in a prior year, absent this year. <em>&ldquo;It was in the FAC last year; it is not this year&rdquo;</em> is a fact you can state.</li>
+  <li><b>B</b> &mdash; no prior record, entity class is clear. <em>&ldquo;We found no record&rdquo;</em> is the strongest claim available.</li>
+  <li><b>C</b> &mdash; entity class uncertain. Review only. Do not mail.</li>
+</ul>
+
+<p>One thing worth stating plainly, because it runs against intuition: obligations count only
+<em>new</em> federal actions. On 303 matched pairs the median ratio of expenditure to obligation
+was <strong>2.37</strong>, with 89.4% spending more than they were obligated that year &mdash;
+carry-over and state pass-through do the rest. So screening on $1M of obligations is
+<strong>precise but low-recall</strong>: nearly everything we flag really did cross the threshold,
+and the true population is probably two to three times the list. The count is a floor, not a census.</p>
+
+<p>The reconciliation engine is MIT-licensed and reproducible from public data.</p>
+
+<div class="note">
+  <h2>What we do not do</h2>
+  <p>We are not a law firm or an accounting firm, and nothing here is legal or audit advice.
+  We do not publish EINs, personal contact data, or anything that is not already a public filing.
+  If a row about your organization is wrong, write to us with <strong>correction</strong> in the
+  subject line and we will fix or remove it and say which it was.</p>
+  <p><strong>Licensing.</strong> Datasets are non-exclusive public-record compilations
+  (state exclusivity available by separate agreement).</p>
+</div>
+
+<h2>Company</h2>
+<dl class="facts">
+  <dt>Operating name</dt><dd>Dilisights</dd>
+  <dt>Legal name</dt><dd>Strata Data LLC</dd>
+  <dt>Entity</dt><dd>Limited liability company, New Mexico, United States</dd>
+  <dt>Line of business</dt><dd>Data publishing and research &mdash; compliance datasets built from public records</dd>
+  <dt>Mail</dt><dd>1209 Mountain Road Pl NE, Ste N, Albuquerque, NM 87110 (our registered agent &mdash; service of process and mail)</dd>
+  <dt>Phone</dt><dd>+1 505 201 4040 (voicemail on 24/7)</dd>
+  <dt>Email</dt><dd><a href="mailto:tony@dilisights.com">tony@dilisights.com</a></dd>
+  <dt>Independent record</dt><dd>Research report and border-freight dataset archived at CERN&rsquo;s Zenodo &mdash; DOIs <a href="https://doi.org/10.5281/zenodo.23309339">10.5281/zenodo.23309339</a> and <a href="https://doi.org/10.5281/zenodo.23331342">10.5281/zenodo.23331342</a> (<a href="publications.html">what we publish</a>)</dd>
+  <dt>Founder</dt><dd>Zhihai Wu</dd>
+  <dt>Researcher identity</dt><dd>ORCID <a href="https://orcid.org/0009-0009-4221-1985">0009-0009-4221-1985</a> &mdash; the founder&rsquo;s ORCID record lists this company (Strata Data LLC, Albuquerque) as his current affiliation</dd>
+  <dt>D-U-N-S</dt><dd>149984607</dd>
+</dl>
+<p>Business and credit verification requests: write to us with <strong>verification</strong> in the
+subject line. <a href="about.html">Company details</a>.</p>
+
 <footer>
-  <p>Dilisights &middot; operated by Strata Data LLC &middot; <a href="mailto:tony@dilisights.com">tony@dilisights.com</a> &middot; +1 505 201 4040 &middot; not a broker, a carrier or a licensed contractor</p>
+  <p>Dilisights &middot; operated by Strata Data LLC &middot; <a href="mailto:tony@dilisights.com">tony@dilisights.com</a> &middot; +1 505 201 4040 &middot; not a law firm, not an accounting firm, not an audit provider</p>
   <p><a href="about.html">Company</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a></p>
 </footer>
 
-<script>
-var SAMPLE = [
-  {num:"C33-48-1/2",  what:"Copper elbow, 90\u00b0, 1-1/2 in sweat",       src:"Line card p.4 (Refrigeration)"},
-  {num:"C33-48-1/4",  what:"Copper elbow, 90\u00b0, 1-1/4 in sweat",       src:"Line card p.4 (Refrigeration)"},
-  {num:"GGPD-05HK",   what:"Gas furnace, 95% AFUE, 44,000 BTU",       src:"GGPD spec sheet p.2"},
-  {num:"GGPD-07HK",   what:"Gas furnace, 95% AFUE, 66,000 BTU",       src:"GGPD spec sheet p.2"},
-  {num:"14-115",      what:"Evaporative condenser fan blade, 14 in",  src:"Parts catalog p.31"},
-  {num:"R-448A-25",   what:"Refrigerant cylinder, 25 lb, R-448A",     src:"Refrigerants price sheet"}
-];
-var rowsEl = document.getElementById("rows");
-var tableEl = document.getElementById("resultTable");
-var nomatchEl = document.getElementById("nomatch");
-var qEl = document.getElementById("q");
-function esc(s){return s.replace(/\u0026/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
-function render(list){
-  rowsEl.innerHTML = "";
-  nomatchEl.style.display = "none";
-  tableEl.style.display = list.length ? "" : "none";
-  list.forEach(function(r){
-    var tr = document.createElement("tr");
-    tr.className = "hit";
-    tr.innerHTML = '<td class="num">' + esc(r.num) + '</td><td>' + esc(r.what) + '</td><td>' + esc(r.src) + '</td>';
-    rowsEl.appendChild(tr);
-  });
-  if(!list.length){
-    nomatchEl.textContent = 'No match for "' + qEl.value.trim() + '" \u2014 in the real version, this is the moment you email the vendor a screenshot.';
-    nomatchEl.style.display = "block";
-  }
-}
-function doSearch(){
-  var q = qEl.value.trim().toLowerCase();
-  if(!q){ render(SAMPLE); return; }
-  render(SAMPLE.filter(function(r){ return r.num.toLowerCase().indexOf(q) !== -1 || r.what.toLowerCase().indexOf(q) !== -1; }));
-}
-qEl.addEventListener("keydown", function(e){ if(e.key === "Enter") doSearch(); });
-render(SAMPLE);
-</script>
 <script src="analytics.js"></script>
 </body>
 </html>
