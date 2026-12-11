@@ -11,8 +11,9 @@
  *      back into the page. Both are fixed here, not in review.
  *
  *   2. MONETISE on the two moments that actually exist in this funnel: the $79
- *      single-engagement pack, and the $465 factoring advance against a detained
- *      load. No subscription teardown, no cart, no interstitials.
+ *      single-engagement pack, and the $465 statutory transcript. No subscription
+ *      teardown, no cart, no interstitials. We are a public-record data provider:
+ *      we do not lend, we do not factor, we do not issue insurance.
  *
  *   3. STAY SILENT. No network, no cookies, no fingerprint, no globals beyond
  *      one namespace. If it cannot do its job it does nothing and says so once.
@@ -47,24 +48,32 @@
       key: 'flash79',
       sku: 'FLASH_79',
       usd: 79,
-      href: '/checkout?sku=FLASH_79',
+      href: 'https://determinationdata.com/checkout?sku=FLASH_79&ref=dilisights_border_guard',
       label: 'Single-engagement lookup pack — $79',
       note: '3 points · 14-day validity · the carrier standing, today'
     },
-    factor465: {
-      key: 'factor465',
-      sku: 'FACTOR_465',
+    ablExam465: {
+      key: 'ablExam465',
+      sku: 'ABL_EXAM_465',
       usd: 465,
-      href: '/v1/factoring/advance?sku=FACTOR_465',
-      label: 'Factoring advance against a detained load — $465',
-      note: 'net-of-fee advance · the standing record the broker will ask for'
+      href: 'https://determinationdata.com/v1/invoice/ach?sku=ABL_EXAM_465&ref=dilisights_guard',
+      label: 'Pre-Funding Carrier Authority, 30-Day BMC-35 & UCC Lien Statutory Transcript — $465',
+      note: 'Client / loan-proceeds billable evidentiary file · LEDES 1998B E112'
+    },
+    disburse445: {
+      key: 'disburse445',
+      sku: 'DISBURSE_445',
+      usd: 445,
+      href: 'https://determinationdata.com/v1/invoice/ach?sku=DISBURSE_445&ref=dilisights_guard',
+      label: 'Disbursement transcript, LEDES 1998B E112 — $445',
+      note: 'No partner approval needed · drops straight onto the client invoice'
     }
   };
 
   /** Anything with one of these schemes is not a referral and must not be touched. */
   var OPAQUE = /^(?:mailto:|tel:|sms:|javascript:|data:|blob:|#)/i;
   /** Hosts that are ours, even when the href is absolute. */
-  var SELF_HINT = /(^|\.)dili\.(?:com|io)$|(^|\.)determinationdata\.com$|^localhost$|^127\.0\.0\.1$/i;
+  var SELF_HINT = /(^|\.)dilisights\.com$|^localhost$|^127\.0\.0\.1$/i;
 
   function attr(node, name) {
     if (!node) return null;
@@ -186,7 +195,7 @@
   function carrierCard(opts) {
     opts = opts || {};
     var doc = opts.document || (typeof document !== 'undefined' ? document : null);
-    var links = [SKUS.flash79, SKUS.factor465].map(function (s) {
+    var links = [SKUS.flash79, SKUS.ablExam465, SKUS.disburse445].map(function (s) {
       return (
         '<a class="ddr-carrier-cta" href="' + s.href + '" rel="' + REL + '" target="_blank"' +
         ' data-sku="' + s.sku + '" data-usd="' + s.usd + '">' +
@@ -195,12 +204,14 @@
     }).join('');
     var html =
       '<aside class="ddr-carrier-card" data-guard="' + VERSION + '">' +
-      '<p class="ddr-carrier-kicker">Before you release the load</p>' +
-      '<p class="ddr-carrier-lede">Two things a broker asks for and nobody has on hand: ' +
-      'the carrier’s federal filing standing, and a record that survives a dispute.</p>' +
+      '<p class="ddr-carrier-kicker">Before the wheels turn</p>' +
+      '<p class="ddr-carrier-lede">A broker asks for three things at the ramp: authority, the ' +
+      '30-day insurance cliff, and who holds a lien on the equipment. Two of those are statutory ' +
+      'public records, and they are the two nobody has on hand.</p>' +
       links +
-      '<p class="ddr-carrier-fine">Public federal records, business-to-business use. ' +
-      'Not a consumer report, not a credit opinion.</p>' +
+      '<p class="ddr-carrier-fine">Public federal and state records, assembled as a business-to-' +
+      'business evidentiary file. Not a lender, not a factor, not an insurer, not a consumer ' +
+      'report, not a credit opinion, not legal advice.</p>' +
       '</aside>';
     if (!doc || typeof doc.createElement !== 'function') return html;
     var wrap = doc.createElement('div');
@@ -239,9 +250,9 @@
     ok('external host detected',
       isExternal('https://carrier411.com/pricing', origin) === true);
     ok('same host not external',
-      isExternal('https://dili.com/form5500.html', origin) === false);
+      isExternal('https://dilisights.com/form5500.html', 'https://dilisights.com') === false);
     ok('subdomain of self not external',
-      isExternal('https://www.dili.com/about.html', origin) === false);
+      isExternal('https://www.dilisights.com/about.html', 'https://dilisights.com') === false);
     ok('protocol-relative treated as external',
       isExternal('//freightwaves.com/x', origin) === true);
     ok('mailto untouched', isExternal('mailto:a@b.co', origin) === false);
@@ -270,12 +281,35 @@
     ok('internal link untouched', harden(internal, origin).changed === false);
 
     var html = carrierCard({});
-    ok('card carries both SKUs',
-      html.indexOf('FLASH_79') !== -1 && html.indexOf('FACTOR_465') !== -1);
+    ok('card carries all three SKUs',
+      html.indexOf('FLASH_79') !== -1 && html.indexOf('ABL_EXAM_465') !== -1 &&
+      html.indexOf('DISBURSE_445') !== -1);
     ok('card links are guarded',
-      (html.match(/rel="nofollow sponsored noopener noreferrer"/g) || []).length === 2);
+      (html.match(/rel="nofollow sponsored noopener noreferrer"/g) || []).length === 3);
     ok('card makes no compliance claim',
       html.indexOf('consumer report') !== -1 && html.indexOf('credit opinion') !== -1);
+    ok('card denies lending and factoring',
+      html.toLowerCase().indexOf('not a lender') !== -1 &&
+      html.toLowerCase().indexOf('not a factor') !== -1);
+    ok('every SKU href is absolute to the main site',
+      [SKUS.flash79, SKUS.ablExam465, SKUS.disburse445].every(function (s) {
+        return s.href.indexOf('https://determinationdata.com/') === 0 && s.href.indexOf('ref=') !== -1;
+      }));
+    ok('no relative checkout path survives',
+      html.indexOf('href="/checkout') === -1 && html.indexOf('href="/v1/') === -1);
+    ok('no factoring route anywhere',
+      html.indexOf('/v1/factoring') === -1 && html.indexOf('factoring advance') === -1);
+    ok('main site is treated as external, so rel is kept',
+      isExternal(SKUS.ablExam465.href, 'https://dilisights.com') === true);
+    ok('dilisights is self, so its own links are untouched',
+      isExternal('https://dilisights.com/about.html', 'https://dilisights.com') === false &&
+      isExternal('/border-tool.js', 'https://dilisights.com') === false);
+    ok('a hardened main-site link keeps all four tokens after sweep',
+      (function () {
+        var a = { href: SKUS.flash79.href, rel: null, target: null };
+        var r = harden(a, 'https://dilisights.com');
+        return r.changed && REL_TOKENS.every(function (t) { return a.rel.indexOf(t) !== -1; });
+      })());
 
     var failed = checks.filter(function (c) { return !c.pass; });
     return { version: VERSION, total: checks.length, passed: checks.length - failed.length,
