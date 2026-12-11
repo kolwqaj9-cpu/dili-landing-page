@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carrier guard — preview (feat/carrier-guard)</title>
+<link rel="canonical" href="https://dili.com/carrier-guard-preview.html">
+<meta name="robots" content="noindex,nofollow">
+<style>
+  :root{--ink:#0d1117;--dim:#5b6b7c;--line:#dfe6ee;--accent:#0b6bcb;--paper:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#f6f8fa}
+  main{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+  h1{font-size:26px;margin:0 0 6px}
+  .sub{color:var(--dim);margin:0 0 24px;font-size:14px}
+  section{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:20px;margin:0 0 18px}
+  h2{font-size:16px;margin:0 0 10px;letter-spacing:.01em}
+  code,kbd{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#eef2f6;padding:1px 5px;border-radius:4px}
+  a{color:var(--accent)}
+  .ddr-carrier-card{border:1px solid var(--line);border-radius:10px;padding:18px;background:#fbfdff}
+  .ddr-carrier-kicker{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim)}
+  .ddr-carrier-lede{margin:0 0 14px}
+  .ddr-carrier-cta{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:0 0 10px;text-decoration:none;color:var(--ink);background:var(--paper)}
+  .ddr-carrier-cta strong{display:block;font-size:15px}
+  .ddr-carrier-cta span{display:block;font-size:13px;color:var(--dim)}
+  .ddr-carrier-fine{margin:10px 0 0;font-size:12px;color:var(--dim)}
+  table{border-collapse:collapse;width:100%;font-size:14px}
+  td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
+  #report{font:13px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;background:#0d1117;color:#d7e3f0;padding:14px;border-radius:8px;overflow:auto}
+</style>
+</head>
+<body>
+<main>
+  <h1>Carrier guard</h1>
+  <p class="sub">Preview of <code>border-carrier-guard.js</code> on branch <code>feat/carrier-guard</code>.
+  Every outbound link below is deliberately unguarded in the markup; the script is what fixes them.</p>
+
+  <section>
+    <h2>1 · Unguarded outbound links (what the page ships today)</h2>
+    <p>
+      <a href="https://www.carrier411.com/pricing">Carrier411 pricing</a> ·
+      <a href="https://isnetworld.com/contractor">ISNetworld contractor onboarding</a> ·
+      <a href="//www.freightwaves.com/news">FreightWaves</a> ·
+      <a href="/form5500.html">Form 5500 page (ours, must stay untouched)</a> ·
+      <a href="mailto:records@determinationdata.com">records@</a>
+    </p>
+  </section>
+
+  <section>
+    <h2>2 · Carrier card slot</h2>
+    <div class="ddr-carrier-slot"></div>
+    <p class="sub" style="margin:12px 0 0">The card is injected only where a
+    <code>.ddr-carrier-slot</code> exists — no slot, no card, no layout shift.</p>
+  </section>
+
+  <section>
+    <h2>3 · What the guard did, live</h2>
+    <div id="report">running…</div>
+  </section>
+
+  <section>
+    <h2>4 · Self test</h2>
+    <div id="selftest">running…</div>
+  </section>
+
+  <p class="sub">Not a consumer report. Business-to-business use only. This page is
+  <code>noindex</code> and exists to review link hygiene, not to rank.</p>
+</main>
+
+<script src="/border-carrier-guard.js"></script>
+<script>
+  (function () {
+    var g = window.DDRCarrierGuard;
+    if (!g) { document.getElementById('report').textContent = 'guard did not load'; return; }
+    var stats = g.sweep(document.body, location.origin);
+    var t = g.selfTest();
+    document.getElementById('report').textContent = [
+      'seen      ' + stats.seen,
+      'hardened  ' + stats.hardened,
+      'already   ' + stats.already,
+      'internal  ' + stats.self,
+      'opaque    ' + stats.opaque,
+      'hosts     ' + Object.keys(stats.hosts).join(', ')
+    ].join('\n');
+    document.getElementById('selftest').textContent =
+      t.passed + '/' + t.total + ' assertions pass' +
+      (t.ok ? '' : '\nfailed: ' + t.checks.filter(function (c) { return !c.pass; })
+        .map(function (c) { return c.name; }).join(', '));
+    var rows = document.querySelectorAll('a[href]');
+    for (var i = 0; i < rows.length; i++) {
+      var a = rows[i];
+      if (a.getAttribute('data-carrier-guard')) {
+        a.insertAdjacentHTML('afterend',
+          ' <code>' + a.getAttribute('rel') + '</code>');
+      }
+    }
+  })();
+</script>
+</body>
+</html>
