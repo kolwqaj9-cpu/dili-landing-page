@@ -3,3 +3,4 @@ Allow: /
 Disallow: /_trial/
 
 Sitemap: https://dilisights.com/sitemap.xml
+Sitemap: https://dilisights.com/sitemap-carriers.xml
